@@ -1,7 +1,7 @@
 ---
 titolo: "Nazione Digitale"
 descrizione: "Un esperimento sociale online che rifiuta le logiche del web commerciale. Niente algoritmi, niente engagement manipolativo, niente design persuasivo. Una comunità che decide autonomamente come evolve il sistema che la ospita."
-stato: "parcheggiata"
+stato: "in-sviluppo"
 categoria: "Social"
 data: 2025-03-01
 tag: ["social", "esperimento", "governance"]
@@ -39,6 +39,12 @@ Cosa succede nei casi limite è altrettanto definito quanto il caso normale: sta
 Backend Java/Spring Boot con WebSocket per il real-time, frontend Angular a componenti (per permettere innesti modulari di funzionalità votate dalla comunità), PostgreSQL ibrido relazionale/JSONB per i dati non strutturati che un sistema "tabula rasa" inevitabilmente accumula. Un LLM via API si occupa dell'analisi semantica dei messaggi per il rilevamento del consenso. Git come registro storico immutabile delle evoluzioni — ogni cambiamento è anche un commit, non solo una decisione.
 
 I parametri esatti dell'algoritmo di consenso e la strategia di lancio li tengo per me.
+
+## Stato attuale (dicembre 2026)
+
+Lo sviluppo è iniziato. Ci sono il backend (Spring Boot, Java 21), il frontend Angular, il motore di rilevamento del consenso con classificazione semantica via LLM e un fallback lessicale, e un bot Telegram per le operazioni dell'Architetto. Esiste anche la configurazione Docker per la produzione.
+
+Manca ancora: una pipeline di test automatici, i test di integrazione e il primo deploy reale. Solo da lì si potrà vedere se una comunità vera la usa.
 
 ## Cosa rimane da capire
 
