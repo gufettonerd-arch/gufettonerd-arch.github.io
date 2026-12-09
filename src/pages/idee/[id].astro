@@ -15,6 +15,7 @@ const { idea } = Astro.props;
 const { Content } = await render(idea);
 
 const statoLabel: Record<string, string> = {
+  'to-be': 'to be',
   'parcheggiata': 'parcheggiata',
   'in-sviluppo': 'in sviluppo',
   'completata': 'completata',
@@ -104,6 +105,7 @@ const dataFmt = idea.data.data.toLocaleDateString('it-IT', {
     border-radius: 20px;
   }
 
+  .stato--to-be        { color: #818cf8; background: rgba(129,140,248,0.15); }
   .stato--parcheggiata { color: #a1a1aa; background: rgba(113,113,122,0.15); }
   .stato--in-sviluppo  { color: #fbbf24; background: rgba(251,191,36,0.15); }
   .stato--completata   { color: #34d399; background: rgba(52,211,153,0.15); }

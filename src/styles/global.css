@@ -17,6 +17,8 @@
   --accent: #818cf8;
   --accent-dim: rgba(129, 140, 248, 0.1);
 
+  --status-to-be: #818cf8;
+  --status-to-be-bg: rgba(129, 140, 248, 0.12);
   --status-parcheggiata: #71717a;
   --status-parcheggiata-bg: rgba(113, 113, 122, 0.12);
   --status-in-sviluppo: #fbbf24;

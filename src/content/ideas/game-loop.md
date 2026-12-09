@@ -1,7 +1,7 @@
 ---
 titolo: "Loop"
 descrizione: "Voglio fare un videogioco. Ho pensato a qualcosa con stanze in loop — sembra un buon punto di partenza perché non richiede asset complessi, storia elaborata o stack pesante. Per ora è solo un'intenzione."
-stato: "parcheggiata"
+stato: "to-be"
 categoria: "Game"
 data: 2025-02-15
 tag: ["game", "indie"]

@@ -6,7 +6,7 @@ const ideas = defineCollection({
   schema: z.object({
     titolo: z.string(),
     descrizione: z.string(),
-    stato: z.enum(['parcheggiata', 'in-sviluppo', 'completata', 'abbandonata']),
+    stato: z.enum(['to-be', 'parcheggiata', 'in-sviluppo', 'completata', 'abbandonata']),
     categoria: z.string(),
     data: z.coerce.date(),
     tag: z.array(z.string()).optional().default([]),

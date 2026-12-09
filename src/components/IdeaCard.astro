@@ -3,7 +3,7 @@ interface Props {
   id: string;
   titolo: string;
   descrizione: string;
-  stato: 'parcheggiata' | 'in-sviluppo' | 'completata' | 'abbandonata';
+  stato: 'to-be' | 'parcheggiata' | 'in-sviluppo' | 'completata' | 'abbandonata';
   categoria: string;
   tag: string[];
   data: Date;
@@ -12,6 +12,7 @@ interface Props {
 const { id, titolo, descrizione, stato, categoria, tag, data } = Astro.props;
 
 const statoLabel: Record<string, string> = {
+  'to-be': 'to be',
   'parcheggiata': 'parcheggiata',
   'in-sviluppo': 'in sviluppo',
   'completata': 'completata',
@@ -79,6 +80,11 @@ const dataFmt = data.toLocaleDateString('it-IT', { month: 'short', year: 'numeri
     padding: 0.2rem 0.55rem;
     border-radius: 20px;
     white-space: nowrap;
+  }
+
+  .stato--to-be {
+    color: #818cf8;
+    background: rgba(129,140,248,0.15);
   }
 
   .stato--parcheggiata {
