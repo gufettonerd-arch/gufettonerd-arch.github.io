@@ -2,7 +2,7 @@
 titolo: "Scuola Futura"
 descrizione: "Un modello scolastico privato, modulare e diffuso che riparte dai 13-15 anni: niente voti numerici, materie interdisciplinari, calendario senza i tre mesi di vacanza estiva e un percorso legale a due fasi per arrivare alla parità statale."
 stato: "parcheggiata"
-categoria: "Istruzione"
+categoria: "Speculazioni"
 data: 2026-06-20
 tag: ["scuola", "istruzione", "neurodivergenza", "Torino", "business plan"]
 commenti: true
