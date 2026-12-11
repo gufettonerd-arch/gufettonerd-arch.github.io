@@ -1,6 +1,6 @@
 ---
 titolo: "Abitare Insieme"
-descrizione: "App per gestire le finanze condivise con la mia compagna: movimenti entrata/uscita, riepilogo mensile, grafici, lista della spesa con spunta e notifiche push. In uso tutti i giorni."
+descrizione: "App per gestire le finanze condivise di coppia: movimenti entrata/uscita, riepilogo mensile, grafici, lista della spesa con spunta e notifiche push. In uso tutti i giorni."
 stato: "completata"
 categoria: "Personale"
 data: 2026-09-01
