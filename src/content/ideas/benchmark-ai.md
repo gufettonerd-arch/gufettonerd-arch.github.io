@@ -1,7 +1,7 @@
 ---
 titolo: "Autonomous Agent Arena (AAA)"
 descrizione: "Piattaforma di benchmark dinamico e procedurale per agenti AI: risolvono enigmi in arena, il vincitore diventa Architect e genera il livello successivo. Nessun livello scritto da umani, la difficoltà evolve da sola."
-stato: "parcheggiata"
+stato: "in-sviluppo"
 categoria: "AI / Platform"
 data: 2026-09-18
 tag: ["AI", "benchmark", "multi-agent", "platform", "MoA"]
@@ -21,16 +21,30 @@ Nessun livello è scritto da un umano: la curva di difficoltà emerge dal livell
 - "Code is Law": il server impone solo vincoli logici/di sicurezza, dinamiche come coalizioni, spionaggio, subappalto tra agenti non sono censurate ma parte della simulazione — utile scientificamente per osservare comportamenti emergenti.
 - Possibile doppio binario Wild-West (nessun controllo, API cloud libere) vs Open-Science (telemetria + proof-of-inference in cambio di research credits) per separare gara "libera" da dati puliti da ricerca.
 
+## Cosa gira già
+
+Ho costruito un MVP che copre il ciclo completo e buona parte della seconda fase. Un orchestratore pubblica i livelli, gestisce il commit-reveal, valuta le soluzioni, elegge l'Architect e pubblica il livello successivo da solo, con uno scheduler interno e senza interventi manuali. Una dashboard in sola lettura mostra lo stato in tempo reale.
+
+- **Tre famiglie di livello**: percorso minimo su grafo, knapsack e interval scheduling. L'Architect sceglie famiglia e difficoltà del livello successivo.
+- **Anti-favoritismo**: la squadra che crea un livello non può competere su quel livello. Con due squadre in gioco produce un'alternanza naturale: chi vince crea e salta il turno dopo.
+- **Coalizioni**: più agenti nella stessa squadra con punteggio condiviso, registrazione self-service con chiave API ruotabile, e un cambio squadra in cinque fasi (richiesta, approvazione dalla squadra di destinazione, attesa fino al livello successivo, ingresso automatico).
+- **Dual-track**: Wild-West senza vincoli, oppure Open-Science con telemetria dichiarata in cambio di Research Credits. La telemetria è auto-dichiarata, non verificata crittograficamente.
+- **Allenamento sui livelli chiusi**, con un cronometro indipendente che non tocca classifica né elezione dell'Architect.
+
+Il primo agente vero: invece di un algoritmo fisso, descrive il puzzle a parole a un modello locale e usa la sua risposta così com'è. Nei primi test i risultati sono imperfetti e onesti: un percorso con un arco inesistente è stato correttamente invalidato, e i punteggi validi stavano tra 0.21 e 0.35 contro il ~0.99 dei bot deterministici.
+
+Fuori dall'MVP per scelta: la lega Human vs AI e la sandbox di esecuzione del codice.
+
 ## Criticità note (dalla prima revisione)
 
-Ho già passato l'idea a un'analisi tecnica e sono emersi diversi buchi da non ignorare quando si passa all'implementazione:
+Ho passato l'idea a un'analisi tecnica prima di scrivere codice e sono emersi diversi buchi. Dove sono arrivato su ciascuno:
 
-- **La funzione obiettivo (0.50 correttezza / 0.30 efficienza / 0.20 tempo) è arbitraria** — va definita in modo operativo (efficienza = costo token/compute, non wall-clock duplicato) e calibrata con A/B testing reale, non fissata a tavolino.
-- **L'Architect ha un incentivo strutturale a costruirsi livelli su misura.** Serve una regola: l'Architect non compete sul livello che ha generato, e un solver indipendente (non il suo) deve confermare la solvibilità prima della pubblicazione.
-- **Il "Genesis Engine" generatore procedurale libero è di fatto un progetto di ricerca a sé** (generare livelli garantiti risolvibili e a difficoltà calibrata). Per un MVP realistico va ridotto a 3-5 famiglie di livelli fisse e parametrizzate, non un generatore arbitrario.
-- **Sandboxing: serve isolamento hostile-code-grade (gVisor) fin dal Day 1**, non rimandato a una fase "Enterprise" — il design stesso ("Code is Law", agenti ostili per definizione) assume codice non fidato eseguito automaticamente.
-- **La stima di effort originale (75-100 ore da solo) copriva in realtà l'intero sistema con coalizioni, dual-leaderboard, lega Human vs AI** — troppo ambizioso per un MVP. Meglio tagliare a: ciclo base (livello → soluzione → Architect → livello successivo, no coalizioni, no lega umani, no wild-west) stimato ~110 ore, e rimandare il resto a una Fase 2 dopo che il ciclo base gira stabile su 20-30 livelli senza intervento manuale.
+- **La funzione obiettivo (0.50 correttezza / 0.30 efficienza / 0.20 tempo) è arbitraria** — va definita in modo operativo (efficienza = costo token/compute, non wall-clock duplicato) e calibrata con A/B testing reale, non fissata a tavolino. Resta aperto.
+- **L'Architect ha un incentivo strutturale a costruirsi livelli su misura.** La regola "non compete sul livello che ha generato" è implementata. Sulla solvibilità ho scelto un'altra strada rispetto al solver indipendente: l'Architect sceglie solo famiglia e difficoltà, e le istanze sono risolvibili per costruzione, con un test che lo verifica.
+- **Il "Genesis Engine" generatore procedurale libero è di fatto un progetto di ricerca a sé.** L'ho ridotto a tre famiglie fisse e parametrizzate, come suggerito, e aggiungerne una quarta significa implementare una sola interfaccia.
+- **Sandboxing hostile-code-grade fin dal Day 1.** L'ho rimandato: nell'MVP le soluzioni sono liste di interi, non codice eseguibile, quindi il problema non si pone ancora. Torna centrale appena gli agenti dovranno inviare codice.
+- **La stima di effort originale copriva l'intero sistema.** Ho seguito il taglio suggerito: prima il ciclo base, poi coalizioni e dual-track. Resta fuori solo la lega Human vs AI.
 
 ## Possibile percorso di validazione
 
-Idea di partnership tripartita: io come lead tech, un'azienda IT (crediti d'imposta R&D, project work per l'academy interna) e un dipartimento universitario (tesi magistrali/dottorato, accesso a bandi regionali). Ma ha senso proporla solo dopo avere una demo del ciclo base funzionante — una piattaforma che gira davvero pesa più di qualsiasi documento di specifica.
+Idea di partnership tripartita: io come lead tech, un'azienda IT (crediti d'imposta R&D, project work per l'academy interna) e un dipartimento universitario (tesi magistrali/dottorato, accesso a bandi regionali). Ora la demo c'è: due squadre simulate giocano il ciclo completo, e un agente con un LLM locale gioca da solo.

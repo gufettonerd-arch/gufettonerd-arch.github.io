@@ -30,21 +30,23 @@ Cosa succede nei casi limite è altrettanto definito quanto il caso normale: sta
 
 **Governance reale è difficile.** Dare potere decisionale reale a una comunità online significa anche accettarne le derive. Come si gestisce un voto che porta in direzioni sbagliate? Come si definisce "legale" in modo che non diventi un pretesto per bloccare tutto?
 
-**L'estetica come posizione politica.** L'interfaccia è volutamente terminale: testo monospaziato, niente avatar, niente animazioni, niente bolle di notifica. È una scelta che filtra il pubblico in ingresso — chi cerca TikTok non atterrerà lì.
+**L'estetica come posizione politica.** La shell della chat è volutamente nuda: nessuno stile imposto, niente avatar, niente animazioni, niente bolle di notifica — l'unico elemento scenico è una boot screen da monitor retro. È una scelta che filtra il pubblico in ingresso: chi cerca TikTok non atterrerà lì.
 
 **La crescita organica o non cresce.** Il progetto rifiuta X/Twitter come canale. Reddit è l'unico vettore di promozione previsto. Funziona solo se l'idea è abbastanza radicale da diffondersi da sola.
 
-## Lo stack pensato
+## Cosa c'è già
 
-Backend Java/Spring Boot con WebSocket per il real-time, frontend Angular a componenti (per permettere innesti modulari di funzionalità votate dalla comunità), PostgreSQL ibrido relazionale/JSONB per i dati non strutturati che un sistema "tabula rasa" inevitabilmente accumula. Un LLM via API si occupa dell'analisi semantica dei messaggi per il rilevamento del consenso. Git come registro storico immutabile delle evoluzioni — ogni cambiamento è anche un commit, non solo una decisione.
+Non è più solo un blueprint: il sistema è costruito e gira. I messaggi della comunità (il "rumore") vengono salvati e trasmessi in tempo reale, chi arriva tardi vede tutto quello che è stato detto prima, le notifiche di sistema funzionano, e l'algoritmo di consenso del blueprint — volume, analisi dello scarto tra richieste concorrenti, stallo 50/50 — è implementato con una classificazione semantica dei messaggi fatta da un LLM. Quel classificatore l'ho cambiato tre volte: due API cloud diverse, poi un modello locale.
+
+Stack: Java 25 con Spring Boot 3.5, Angular, PostgreSQL 18 (con JSONB per i dati non strutturati), Docker Compose, Caddy come reverse proxy, CI su GitHub Actions e una suite di test unitari. Gira self-hosted su un portatile di recupero, senza cloud, ed è già online ma non annunciato.
 
 I parametri esatti dell'algoritmo di consenso e la strategia di lancio li tengo per me.
 
-## Stato attuale (dicembre 2026)
+## Cosa è rimasto aperto
 
-Lo sviluppo è iniziato. Ci sono il backend (Spring Boot, Java 21), il frontend Angular, il motore di rilevamento del consenso con classificazione semantica via LLM e un fallback lessicale, e un bot Telegram per le operazioni dell'Architetto. Esiste anche la configurazione Docker per la produzione.
-
-Manca ancora: una pipeline di test automatici, i test di integrazione e il primo deploy reale. Solo da lì si potrà vedere se una comunità vera la usa.
+- Distribuzione: ancora nessuna. Reddit resta l'unico canale previsto.
+- Governance reale: ancora non messa alla prova con una comunità vera.
+- Classificatore semantico: tre iterazioni per arrivare a un modello locale, ma resta da vedere come regge con messaggi veri.
 
 ## Cosa rimane da capire
 
