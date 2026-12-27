@@ -18,6 +18,7 @@ const statoLabel: Record<string, string> = {
   'to-be': 'to be',
   'parcheggiata': 'parcheggiata',
   'in-sviluppo': 'in sviluppo',
+  'live': 'live',
   'completata': 'completata',
   'abbandonata': 'abbandonata',
 };
@@ -108,6 +109,7 @@ const dataFmt = idea.data.data.toLocaleDateString('it-IT', {
   .stato--to-be        { color: #818cf8; background: rgba(129,140,248,0.15); }
   .stato--parcheggiata { color: #a1a1aa; background: rgba(113,113,122,0.15); }
   .stato--in-sviluppo  { color: #fbbf24; background: rgba(251,191,36,0.15); }
+  .stato--live         { color: #22d3ee; background: rgba(34,211,238,0.15); }
   .stato--completata   { color: #34d399; background: rgba(52,211,153,0.15); }
   .stato--abbandonata  { color: #f87171; background: rgba(248,113,113,0.15); }
 

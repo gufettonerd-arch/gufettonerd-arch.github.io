@@ -1,7 +1,7 @@
 ---
 titolo: "Nazione Digitale"
 descrizione: "Un esperimento sociale online che rifiuta le logiche del web commerciale. Niente algoritmi, niente engagement manipolativo, niente design persuasivo. Una comunità che decide autonomamente come evolve il sistema che la ospita."
-stato: "in-sviluppo"
+stato: "live"
 categoria: "Social"
 data: 2025-03-01
 tag: ["social", "esperimento", "governance"]

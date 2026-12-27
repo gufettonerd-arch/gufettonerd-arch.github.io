@@ -11,6 +11,7 @@ const conteggio = {
   'to-be': idee.filter(i => i.data.stato === 'to-be').length,
   parcheggiata: idee.filter(i => i.data.stato === 'parcheggiata').length,
   'in-sviluppo': idee.filter(i => i.data.stato === 'in-sviluppo').length,
+  live: idee.filter(i => i.data.stato === 'live').length,
   completata: idee.filter(i => i.data.stato === 'completata').length,
 };
 ---
@@ -41,6 +42,11 @@ const conteggio = {
       <span class="stat">
         <span class="stat-value" style="color: #fbbf24">{conteggio['in-sviluppo']}</span>
         <span class="stat-label">in sviluppo</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #22d3ee">{conteggio.live}</span>
+        <span class="stat-label">live</span>
       </span>
       <span class="stat-divider">·</span>
       <span class="stat">

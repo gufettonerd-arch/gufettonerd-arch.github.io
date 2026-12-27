@@ -23,6 +23,8 @@
   --status-parcheggiata-bg: rgba(113, 113, 122, 0.12);
   --status-in-sviluppo: #fbbf24;
   --status-in-sviluppo-bg: rgba(251, 191, 36, 0.12);
+  --status-live: #22d3ee;
+  --status-live-bg: rgba(34, 211, 238, 0.12);
   --status-completata: #34d399;
   --status-completata-bg: rgba(52, 211, 153, 0.12);
   --status-abbandonata: #f87171;
