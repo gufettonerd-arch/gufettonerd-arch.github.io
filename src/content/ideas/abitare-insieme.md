@@ -8,6 +8,8 @@ tag: ["finanze", "personale", "Angular", "Supabase"]
 commenti: true
 ---
 
+**[Prova la demo](/demo/abitare-insieme/)**: si apre nel browser, senza registrazione. I dati sono inventati e restano sul tuo dispositivo: ricaricando la pagina si riparte da capo.
+
 ## Il problema
 
 Vivere insieme significa fare i conti insieme. Fogli condivisi su Drive, screenshot, "ti rimborso dopo" — tutto scomodo. Volevo qualcosa di veloce da aprire sul telefono, che tenesse traccia di chi ha pagato cosa e dividesse il conto senza pensarci.
