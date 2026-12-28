@@ -2,12 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Federico Casciero — Fullstack Developer" description="Fullstack developer con focus su Java e Angular. Basato a Torino.">
+<Layout title="Federico Casciero — Fullstack Developer" description="Fullstack developer Java/Angular: evoluzione di codice legacy e sistemi completi dall'idea al deploy. Basato a Torino.">
   <section class="hero">
     <h1 class="hero-name">Federico Casciero</h1>
     <p class="hero-tagline">
-      Fullstack developer con 4+ anni di esperienza su stack Java/Angular.<br />
-      Progetti enterprise nel banking, healthcare e manifatturiero.
+      Fullstack developer, 5 anni su stack Java/Angular in banking, healthcare, turismo e manifatturiero.<br />
+      Mi occupo di far evolvere codice legacy senza fermare il business, e di portare un sistema dall'idea al deploy.
     </p>
     <div class="hero-links">
       <a href="https://github.com/gufettonerd-arch" target="_blank" rel="noopener" class="link-btn">
@@ -17,6 +17,44 @@ import Layout from '../layouts/Layout.astro';
       <a href="/idee" class="link-btn primary">
         Parcheggio idee →
       </a>
+    </div>
+  </section>
+
+  <!-- VALORE AGGIUNTO -->
+  <section class="section">
+    <h2 class="section-title">Cosa porto in un team</h2>
+    <div class="value-list">
+      <div class="value-item">
+        <h3 class="value-title">Legacy che evolve, non che si rompe</h3>
+        <p class="value-text">
+          Lavoro da anni su codice che nessuno vuole toccare: upgrade di framework e versioni Java,
+          riscritture di microservizi, bug fix su sistemi in produzione.
+          Prima di cambiare fisso il comportamento attuale con dei test, poi procedo a piccoli passi.
+        </p>
+      </div>
+      <div class="value-item">
+        <h3 class="value-title">Dal requisito al sistema online</h3>
+        <p class="value-text">
+          Seguo l'intera catena: modello dati, API, interfaccia, pipeline e deploy.
+          Ho costruito da solo un sistema completo, oggi online, su Spring Boot, Angular e PostgreSQL,
+          con CI e container.
+        </p>
+      </div>
+      <div class="value-item">
+        <h3 class="value-title">Principi di design misurati, non opinioni</h3>
+        <p class="value-text">
+          Ho formalizzato i miei criteri di design in una skill per assistenti AI
+          e la verifico su codebase reali, con test sul comportamento e sul momento in cui si attiva.
+          Porto lo stesso metodo nelle code review e nel refactoring.
+        </p>
+      </div>
+      <div class="value-item">
+        <h3 class="value-title">Più progetti, più domini</h3>
+        <p class="value-text">
+          Ho gestito in parallelo tre progetti sanitari, e ho cambiato dominio più volte
+          (banking, healthcare, automotive, turismo) rientrando in fretta nel contesto.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -31,6 +69,7 @@ import Layout from '../layouts/Layout.astro';
           <span class="chip">Spring Boot</span>
           <span class="chip">Hibernate</span>
           <span class="chip">MyBatis</span>
+          <span class="chip">Kafka</span>
           <span class="chip">Python</span>
         </div>
       </div>
@@ -40,6 +79,7 @@ import Layout from '../layouts/Layout.astro';
           <span class="chip">Angular</span>
           <span class="chip">TypeScript</span>
           <span class="chip">HTML/CSS</span>
+          <span class="chip">Astro</span>
           <span class="chip">Flutter</span>
         </div>
       </div>
@@ -57,10 +97,22 @@ import Layout from '../layouts/Layout.astro';
         <span class="skill-label">Infra / DevOps</span>
         <div class="skill-chips">
           <span class="chip">Docker</span>
+          <span class="chip">Docker Compose</span>
+          <span class="chip">GitHub Actions</span>
           <span class="chip">Jenkins</span>
           <span class="chip">Maven</span>
+          <span class="chip">Caddy</span>
           <span class="chip">Git</span>
           <span class="chip">Ubuntu</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <span class="skill-label">AI / Tooling</span>
+        <div class="skill-chips">
+          <span class="chip">Claude Code</span>
+          <span class="chip">Skill design</span>
+          <span class="chip">LLM locali (Ollama)</span>
+          <span class="chip">Valutazione LLM</span>
         </div>
       </div>
     </div>
@@ -109,9 +161,9 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <span class="timeline-role">Fullstack Developer — Healthcare</span>
         <p class="timeline-desc">
-          Tre progetti in ambito sanitario in parallelo.
-          <strong>Neuropsichiatria infantile</strong>: sviluppi e bug fix via Jira, REST API su Spring Boot, query SQL per analisi dati, frontend Angular.
-          <strong>Cartella clinica</strong>: nuove funzionalità frontend (AngularJS) e backend Java, lettura/scrittura DB con Hibernate, scheduler per verifica dati, database Oracle e PostgreSQL.
+          Tre progetti in ambito sanitario in parallelo.<br />
+          <strong>Neuropsichiatria infantile</strong>: sviluppi e bug fix via Jira, REST API su Spring Boot, query SQL per analisi dati, frontend Angular.<br />
+          <strong>Cartella clinica</strong>: nuove funzionalità frontend (AngularJS) e backend Java, lettura/scrittura DB con Hibernate, scheduler per verifica dati, database Oracle e PostgreSQL.<br />
           <strong>Sanità pubblica</strong>: nuove feature Angular, API Java, tabelle e procedure Oracle.
         </p>
         <div class="timeline-tech">
@@ -259,7 +311,7 @@ import Layout from '../layouts/Layout.astro';
     font-size: 1.05rem;
     color: var(--muted);
     line-height: 1.6;
-    max-width: 480px;
+    max-width: 560px;
     margin-bottom: 2rem;
   }
 
@@ -308,6 +360,36 @@ import Layout from '../layouts/Layout.astro';
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--border);
+  }
+
+  /* VALORE AGGIUNTO */
+  .value-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .value-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .value-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .value-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
   }
 
   /* STACK */
