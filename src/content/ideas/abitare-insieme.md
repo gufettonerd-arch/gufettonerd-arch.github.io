@@ -1,6 +1,6 @@
 ---
 titolo: "Abitare Insieme"
-descrizione: "App per gestire le finanze condivise di coppia: movimenti entrata/uscita, riepilogo mensile, grafici, lista della spesa con spunta e notifiche push. In uso tutti i giorni."
+descrizione: "App per gestire le finanze condivise di coppia: movimenti entrata/uscita, riepilogo di chi deve quanto a chi, grafici, lista della spesa e attività di casa con notifiche push. In uso tutti i giorni."
 stato: "completata"
 categoria: "Personale"
 data: 2026-09-01
@@ -16,22 +16,24 @@ Vivere insieme significa fare i conti insieme. Fogli condivisi su Drive, screens
 
 ## Cosa fa
 
-**Movimenti:** entrate e uscite con data, descrizione, importo, chi ha pagato e categoria. La home mostra il mese corrente con il saldo tra noi due.
+**Movimenti:** entrate e uscite con data, descrizione, importo, chi ha pagato e categoria. La home mostra il mese corrente, con filtri per periodo, categoria e persona.
 
-**Riepilogo:** aggregato mensile per categoria, quanto ha speso ognuno, quanto deve rimborsare l'altro.
+**Riepilogo:** per il periodo scelto, quanto ha speso ognuno, le uscite per categoria e chi deve quanto a chi. Le spese comuni si dividono in proporzione alle entrate.
 
 **Grafici:** andamento delle uscite nel tempo, ripartizione per categoria.
 
 **Lista della spesa:** voci da comprare con spunta al momento dell'acquisto. Le spuntate si svuotano in blocco. Real-time: se una aggiunge qualcosa, l'altra lo vede subito.
 
-**Notifiche push:** avviso quando viene inserito un nuovo movimento.
+**Attività:** le cose da fare in casa, libere, con scadenza o periodiche, anche più volte al giorno. Ognuna può essere assegnata a uno dei due o a entrambi.
+
+**Notifiche push:** avviso alla persona assegnata quando un'attività sta per scadere.
 
 ## Stack
 
-Angular 22 standalone, Supabase per auth, database Postgres con row-level security (le policy garantiscono che ognuna veda solo i propri dati), realtime subscriptions per la lista spesa, Edge Functions per le notifiche push con VAPID. Deploy come sito statico su Cloudflare Workers.
+Angular 22 standalone, Supabase per auth, database Postgres con row-level security (solo noi due possiamo leggere e scrivere, chiunque altro resta fuori), realtime subscriptions per lista della spesa e attività, una Edge Function richiamata da un cron per le notifiche push. Deploy come sito statico su Cloudflare Workers.
 
 ## Cosa ho imparato
 
-Supabase RLS è potente ma richiede attenzione: ho scritto policy sbagliate due volte prima che i dati di una non vedessero quelli dell'altra. Le Edge Functions per le notifiche push sono stati il pezzo più lungo — il protocollo VAPID non è banale da implementare da zero.
+Con Supabase le policy RLS non bastano: servono anche i permessi espliciti sulle tabelle, perfino per il ruolo di servizio usato dalla Edge Function. Le notifiche push sono state il pezzo più lungo: chiavi VAPID, iscrizione di ogni telefono, cron e controllo per non mandare due volte lo stesso avviso.
 
-Nessun backend custom: tutto vive tra le policy del database e quattro Edge Functions. Il codebase è piccolo e manutenibile da una persona sola.
+Nessun backend custom: tutto vive tra il database, con le sue policy e una funzione SQL, e una sola Edge Function. Il codebase è piccolo e manutenibile da una persona sola.
