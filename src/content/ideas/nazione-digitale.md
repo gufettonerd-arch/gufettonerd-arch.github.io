@@ -30,13 +30,15 @@ Cosa succede nei casi limite è altrettanto definito quanto il caso normale: sta
 
 **Governance reale è difficile.** Dare potere decisionale reale a una comunità online significa anche accettarne le derive. Come si gestisce un voto che porta in direzioni sbagliate? Come si definisce "legale" in modo che non diventi un pretesto per bloccare tutto?
 
-**L'estetica come posizione politica.** La shell della chat è volutamente nuda: nessuno stile imposto, niente avatar, niente animazioni, niente bolle di notifica — l'unico elemento scenico è una boot screen da monitor retro. È una scelta che filtra il pubblico in ingresso: chi cerca TikTok non atterrerà lì.
+**L'estetica come posizione politica.** La shell della chat è volutamente nuda: nessuno stile imposto, niente avatar, niente animazioni, niente bolle di notifica — l'unico elemento scenico è l'ingresso. Su un monitor retro una pioggia verde compone il volto dell'Architetto, che dopo un tocco spiega a voce cosa si può fare (in inglese, con sottotitoli in italiano o in inglese). Per entrare si clicca una piccola figura al computer, in basso. È una scelta che filtra il pubblico in ingresso: chi cerca TikTok non atterrerà lì.
 
 **La crescita organica o non cresce.** Il progetto rifiuta X/Twitter come canale. Reddit è l'unico vettore di promozione previsto. Funziona solo se l'idea è abbastanza radicale da diffondersi da sola.
 
 ## Cosa c'è già
 
 Non è più solo un blueprint: il sistema è costruito e gira. I messaggi della comunità (il "rumore") vengono salvati e trasmessi in tempo reale, chi arriva tardi vede tutto quello che è stato detto prima, le notifiche di sistema funzionano, e l'algoritmo di consenso del blueprint — volume, analisi dello scarto tra richieste concorrenti, stallo 50/50 — è implementato con una classificazione semantica dei messaggi fatta da un LLM. Quel classificatore l'ho cambiato tre volte: due API cloud diverse, poi un modello locale.
+
+Gli annunci dell'Architetto possono uscire in due lingue, e il sito mostra quella del visitatore. C'è anche una moderazione minima: per preservare l'integrità legale del sistema, l'Architetto può rimuovere un messaggio.
 
 Stack: Java 25 con Spring Boot 3.5, Angular, PostgreSQL 18 (con JSONB per i dati non strutturati), Docker Compose, Caddy come reverse proxy, CI su GitHub Actions e una suite di test unitari. Gira self-hosted su un portatile di recupero, senza cloud, ed è già online ma non annunciato.
 
