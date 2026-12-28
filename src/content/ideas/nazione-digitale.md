@@ -8,6 +8,8 @@ tag: ["social", "esperimento", "governance"]
 commenti: true
 ---
 
+[Vai al sito di Nazione Digitale →](https://digital-nation.taild695f7.ts.net)
+
 ## Il ragionamento
 
 Quasi ogni piattaforma social esiste per massimizzare il tempo di permanenza degli utenti. L'interfaccia, le notifiche, i feed algoritmici — tutto è progettato per creare dipendenza. L'idea è costruire il contrario: un sistema che non vuole niente da te, che non ti manipola, e che evolve solo se la comunità lo decide collettivamente.
