@@ -4,6 +4,7 @@ descrizione: "App per gestire le finanze condivise di coppia: movimenti entrata/
 stato: "completata"
 categoria: "Personale"
 data: 2026-09-01
+rilevanza: 5
 tag: ["finanze", "personale", "Angular", "Supabase"]
 commenti: true
 ---

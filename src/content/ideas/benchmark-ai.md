@@ -4,6 +4,7 @@ descrizione: "Piattaforma di benchmark dinamico e procedurale per agenti AI: ris
 stato: "in-sviluppo"
 categoria: "AI / Platform"
 data: 2026-09-18
+rilevanza: 2
 tag: ["AI", "benchmark", "multi-agent", "platform", "MoA"]
 commenti: true
 ---

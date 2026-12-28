@@ -1,17 +1,25 @@
 ---
+import { ui, langFromUrl, homePath, ideasPath, pathInLang, languages, type Lang } from '../i18n/ui';
+
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'idee';
 }
 
-const { title, description = 'Parcheggio delle idee', activeNav } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const t = ui[lang];
+const { title, description = t.ideasHeading } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonical = new URL(currentPath, Astro.site).href;
+
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const altPath = pathInLang(Astro.url, otherLang);
+const altHref = (l: Lang) => new URL(pathInLang(Astro.url, l), Astro.site).href;
+const ideasHome = ideasPath(lang);
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -22,30 +30,50 @@ const canonical = new URL(currentPath, Astro.site).href;
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Federico Casciero" />
-    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'it' ? 'en_GB' : 'it_IT'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {languages.map(l => <link rel="alternate" hreflang={l} href={altHref(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={altHref('it')} />
     <slot name="head" />
+    <script is:inline define:vars={{ lang, altPath }}>
+      // Prima della resa: lingua scelta con il pulsante, altrimenti quella del browser.
+      (function () {
+        try {
+          var saved = localStorage.getItem('lang');
+          var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || 'it')
+            .slice(0, 2).toLowerCase();
+          var wanted = saved === 'it' || saved === 'en' ? saved : (browser === 'it' ? 'it' : 'en');
+          if (wanted !== lang) location.replace(altPath + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <header class="header">
       <div class="header-inner">
-        <a href="/" class="wordmark">
+        <a href={homePath(lang)} class="wordmark">
           <img class="wordmark-logo" src="/favicon.svg" alt="FC logo" aria-hidden="true" />
           <span>federico casciero</span>
         </a>
-        <nav class="nav">
-          <a href="/" class:list={['nav-link', { active: currentPath === '/' }]}>
-            chi sono
+        <div class="header-right">
+          <nav class="nav">
+            <a href={homePath(lang)} class:list={['nav-link', { active: currentPath === homePath(lang) }]}>
+              {t.navHome}
+            </a>
+            <a href={ideasHome} class:list={['nav-link', { active: currentPath.startsWith(ideasHome) }]}>
+              {t.navIdeas}
+            </a>
+          </nav>
+          <a href={altPath} class="lang-switch" hreflang={otherLang} lang={otherLang} title={t.switchTitle} aria-label={t.switchTitle} data-lang={otherLang}>
+            {t.switchLabel}
           </a>
-          <a href="/idee" class:list={['nav-link', { active: currentPath.startsWith('/idee') }]}>
-            idee
-          </a>
-        </nav>
+        </div>
       </div>
     </header>
 
@@ -53,6 +81,13 @@ const canonical = new URL(currentPath, Astro.site).href;
       <slot />
     </main>
 
+    <script>
+      // Ricorda la scelta: la lettura all'ingresso (head) la rispetta al posto della lingua del browser.
+      document.querySelector<HTMLAnchorElement>('.lang-switch')?.addEventListener('click', event => {
+        const link = event.currentTarget as HTMLAnchorElement;
+        try { localStorage.setItem('lang', link.dataset.lang ?? 'it'); } catch {}
+      });
+    </script>
   </body>
 </html>
 
@@ -173,9 +208,33 @@ const canonical = new URL(currentPath, Astro.site).href;
     opacity: 1;
   }
 
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   .nav {
     display: flex;
     gap: 0.25rem;
+  }
+
+  .lang-switch {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-family: var(--font-mono, monospace);
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .lang-switch:hover {
+    color: var(--accent);
+    border-color: rgba(129, 140, 248, 0.45);
+    background: var(--accent-dim);
   }
 
   .nav-link {

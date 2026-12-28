@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IdeaCard from './IdeaCard.astro';
+import { getIdeas } from '../i18n/ideas';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const idee = await getIdeas(lang);
+
+const conteggio = {
+  totale: idee.length,
+  'to-be': idee.filter(i => i.stato === 'to-be').length,
+  parcheggiata: idee.filter(i => i.stato === 'parcheggiata').length,
+  'in-sviluppo': idee.filter(i => i.stato === 'in-sviluppo').length,
+  live: idee.filter(i => i.stato === 'live').length,
+  completata: idee.filter(i => i.stato === 'completata').length,
+};
+---
+
+<Layout title={t.ideasTitle} description={t.ideasDescription}>
+  <section class="page-header">
+    <h1 class="page-title">{t.ideasHeading}</h1>
+    <p class="page-desc">{t.ideasIntro}</p>
+    <div class="stats">
+      <span class="stat">
+        <span class="stat-value">{conteggio.totale}</span>
+        <span class="stat-label">{t.statTotal}</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #818cf8">{conteggio['to-be']}</span>
+        <span class="stat-label">{t.statToBe}</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #a1a1aa">{conteggio.parcheggiata}</span>
+        <span class="stat-label">{t.statParked}</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #fbbf24">{conteggio['in-sviluppo']}</span>
+        <span class="stat-label">{t.statInProgress}</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #22d3ee">{conteggio.live}</span>
+        <span class="stat-label">{t.statLive}</span>
+      </span>
+      <span class="stat-divider">·</span>
+      <span class="stat">
+        <span class="stat-value" style="color: #34d399">{conteggio.completata}</span>
+        <span class="stat-label">{t.statDone}</span>
+      </span>
+    </div>
+  </section>
+
+  <div class="grid">
+    {idee.map(idea => (
+      <IdeaCard
+        id={idea.id}
+        titolo={idea.titolo}
+        descrizione={idea.descrizione}
+        stato={idea.stato}
+        categoria={idea.categoria}
+        tag={idea.tag}
+        data={idea.data}
+        lang={lang}
+      />
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .page-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+  }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .stat-divider {
+    color: var(--border);
+    font-size: 1.1rem;
+    margin: 0 0.15rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+</style>

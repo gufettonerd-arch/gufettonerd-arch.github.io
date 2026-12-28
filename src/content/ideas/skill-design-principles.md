@@ -4,6 +4,7 @@ descrizione: "Una skill per Claude Code — 20 principi di design (SOLID, DDD, V
 stato: "in-sviluppo"
 categoria: "AI Tooling"
 data: 2026-08-14
+rilevanza: 3
 tag: ["Claude Code", "AI", "software design", "ponytail", "open source"]
 commenti: true
 ---

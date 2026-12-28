@@ -4,6 +4,7 @@ descrizione: "Un sistema operativo bare-metal che si ottimizza da solo per il si
 stato: "parcheggiata"
 categoria: "OS / Sistemi"
 data: 2026-01-01
+rilevanza: 7
 tag: ["OS", "sistemi", "AI", "Rust", "open-source"]
 commenti: true
 ---

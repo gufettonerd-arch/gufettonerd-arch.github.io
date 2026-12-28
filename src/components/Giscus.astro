@@ -1,4 +1,5 @@
 ---
+import { ui, type Lang } from '../i18n/ui';
 // Giscus — commenti basati su GitHub Discussions
 // Configurazione: vedi DEPLOY.md per le istruzioni di setup
 // Valori da aggiornare dopo aver seguito i 3 passaggi su giscus.app
@@ -7,15 +8,21 @@ const GISCUS_REPO        = "gufettonerd-arch/gufettonerd-arch.github.io";
 const GISCUS_REPO_ID     = "R_kgDOSncT-A";
 const GISCUS_CATEGORY    = "General";
 const GISCUS_CATEGORY_ID = "DIC_kwDOSncT-M4C90VH";
+
+interface Props {
+  lang: Lang;
+  /** Percorso italiano della pagina: la versione inglese condivide la discussione dell'originale. */
+  term: string;
+}
+
+const { lang, term } = Astro.props;
+const t = ui[lang];
 ---
 
 <section class="giscus-section">
   <div class="giscus-header">
-    <span class="giscus-label">discussione</span>
-    <p class="giscus-intro">
-      Hai una correzione, un'integrazione o vuoi espandere questo ragionamento?
-      Commenta qui sotto — serve un account GitHub.
-    </p>
+    <span class="giscus-label">{t.giscusLabel}</span>
+    <p class="giscus-intro">{t.giscusIntro}</p>
   </div>
 
   <script
@@ -24,13 +31,14 @@ const GISCUS_CATEGORY_ID = "DIC_kwDOSncT-M4C90VH";
     data-repo-id={GISCUS_REPO_ID}
     data-category={GISCUS_CATEGORY}
     data-category-id={GISCUS_CATEGORY_ID}
-    data-mapping="pathname"
+    data-mapping={lang === 'it' ? 'pathname' : 'specific'}
+    data-term={lang === 'it' ? undefined : term}
     data-strict="0"
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="top"
     data-theme="dark"
-    data-lang="it"
+    data-lang={t.giscusLang}
     crossorigin="anonymous"
     async
   ></script>

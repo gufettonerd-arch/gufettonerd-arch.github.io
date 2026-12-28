@@ -1,0 +1,13 @@
+---
+import IdeaDetail from '../../../components/IdeaDetail.astro';
+import { getIdeas } from '../../../i18n/ideas';
+
+export async function getStaticPaths() {
+  const ideas = await getIdeas('en');
+  return ideas.map(idea => ({ params: { id: idea.id }, props: { idea } }));
+}
+
+const { idea } = Astro.props;
+---
+
+<IdeaDetail idea={idea} lang="en" />

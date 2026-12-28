@@ -4,6 +4,7 @@ descrizione: "Voglio fare un videogioco. Ho pensato a qualcosa con stanze in loo
 stato: "to-be"
 categoria: "Game"
 data: 2025-02-15
+rilevanza: 8
 tag: ["game", "indie"]
 commenti: true
 ---

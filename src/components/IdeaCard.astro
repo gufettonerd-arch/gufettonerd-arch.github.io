@@ -1,29 +1,25 @@
 ---
+import { ui, dateLocale, ideaPath, type Lang, type Stato } from '../i18n/ui';
+
 interface Props {
   id: string;
   titolo: string;
   descrizione: string;
-  stato: 'to-be' | 'parcheggiata' | 'in-sviluppo' | 'live' | 'completata' | 'abbandonata';
+  stato: Stato;
   categoria: string;
   tag: string[];
   data: Date;
+  lang: Lang;
 }
 
-const { id, titolo, descrizione, stato, categoria, tag, data } = Astro.props;
+const { id, titolo, descrizione, stato, categoria, tag, data, lang } = Astro.props;
 
-const statoLabel: Record<string, string> = {
-  'to-be': 'to be',
-  'parcheggiata': 'parcheggiata',
-  'in-sviluppo': 'in sviluppo',
-  'live': 'live',
-  'completata': 'completata',
-  'abbandonata': 'abbandonata',
-};
+const statoLabel = ui[lang].stato;
 
-const dataFmt = data.toLocaleDateString('it-IT', { month: 'short', year: 'numeric' });
+const dataFmt = data.toLocaleDateString(dateLocale[lang], { month: 'short', year: 'numeric' });
 ---
 
-<a href={`/idee/${id}`} class="card">
+<a href={ideaPath(lang, id)} class="card">
   <div class="card-top">
     <span class="categoria">{categoria}</span>
     <span class={`stato stato--${stato}`}>{statoLabel[stato]}</span>

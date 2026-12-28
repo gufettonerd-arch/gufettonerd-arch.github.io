@@ -4,6 +4,7 @@ descrizione: "Un modello scolastico privato, modulare e diffuso che riparte dai 
 stato: "parcheggiata"
 categoria: "Speculazioni"
 data: 2026-06-20
+rilevanza: 6
 tag: ["scuola", "istruzione", "neurodivergenza", "Torino", "business plan"]
 commenti: true
 ---

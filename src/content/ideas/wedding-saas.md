@@ -4,6 +4,7 @@ descrizione: "Piattaforma B2B per wedding planner e agenzie matrimoniali. Un mer
 stato: "in-sviluppo"
 categoria: "SaaS"
 data: 2025-04-01
+rilevanza: 4
 tag: ["SaaS", "B2B", "wedding"]
 commenti: true
 demo: "/demo-wedding/index.html"
