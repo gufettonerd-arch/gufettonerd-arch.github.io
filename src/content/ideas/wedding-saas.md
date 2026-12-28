@@ -6,6 +6,7 @@ categoria: "SaaS"
 data: 2025-04-01
 tag: ["SaaS", "B2B", "wedding"]
 commenti: true
+demo: "/demo-wedding/index.html"
 ---
 
 ## Il ragionamento

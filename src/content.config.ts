@@ -10,6 +10,7 @@ const ideas = defineCollection({
     categoria: z.string(),
     data: z.coerce.date(),
     tag: z.array(z.string()).optional().default([]),
+    demo: z.string().optional(),
     commenti: z.boolean().optional().default(false),
   }),
 });

@@ -53,6 +53,30 @@ const dataFmt = idea.data.data.toLocaleDateString('it-IT', {
       </div>
     </header>
 
+    {idea.data.demo && (
+      <>
+        <div class="demo-entry">
+          <span>Prova la demo come</span>
+          <button type="button" class="demo-open" data-src={`${idea.data.demo}?ruolo=sposi`}>Sposi</button>
+          <button type="button" class="demo-open" data-src={`${idea.data.demo}?ruolo=invitato`}>Invitato</button>
+        </div>
+        <dialog class="demo-dialog">
+          <form method="dialog"><button class="demo-close">Chiudi ✕</button></form>
+          <iframe title={`Demo ${idea.data.titolo}`}></iframe>
+        </dialog>
+        <script>
+          const dialog = document.querySelector<HTMLDialogElement>('.demo-dialog');
+          document.querySelectorAll<HTMLButtonElement>('.demo-open').forEach(button =>
+            button.addEventListener('click', () => {
+              const frame = dialog!.querySelector('iframe')!;
+              // Stesso ingresso: la demo resta dove l'hai lasciata.
+              if (frame.getAttribute('src') !== button.dataset.src) frame.src = button.dataset.src!;
+              dialog!.showModal();
+            }));
+        </script>
+      </>
+    )}
+
     <div class="content prose">
       <Content />
     </div>
@@ -153,6 +177,45 @@ const dataFmt = idea.data.data.toLocaleDateString('it-IT', {
     color: var(--muted);
     opacity: 0.6;
   }
+
+  .demo-open, .demo-close {
+    font: inherit;
+    cursor: pointer;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+  }
+
+  .demo-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    color: var(--muted);
+  }
+
+  .demo-dialog {
+    margin: auto;
+    width: min(1100px, 95vw);
+    height: 90vh;
+    padding: 0.5rem;
+    background: var(--bg, #09090b);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .demo-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .demo-dialog form { align-self: flex-end; }
+  .demo-dialog iframe { flex: 1; width: 100%; border: 0; border-radius: 8px; background: #fff; }
+  .demo-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
 
   /* Prose styles */
   .prose :global(h2) {
