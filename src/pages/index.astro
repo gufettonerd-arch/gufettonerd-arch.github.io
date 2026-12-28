@@ -319,11 +319,17 @@ const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
   }
 
   .hero-name {
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     line-height: 1.1;
     margin-bottom: 1rem;
+    background: linear-gradient(100deg, #fafafa 20%, #a5b4fc 60%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    width: fit-content;
   }
 
   .hero-tagline {
@@ -379,6 +385,17 @@ const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), #22d3ee);
   }
 
   /* VALORE AGGIUNTO */
@@ -396,7 +413,28 @@ const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
+
+  .value-item::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #22d3ee);
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+
+  .value-item:hover {
+    border-color: rgba(129, 140, 248, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(129, 140, 248, 0.08);
+  }
+
+  .value-item:hover::before { opacity: 1; }
 
   .value-title {
     font-size: 0.95rem;
@@ -442,6 +480,12 @@ const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
 
   .chip.sm { font-size: 0.72rem; padding: 0.15rem 0.5rem; }
 
+  .chip { transition: background 0.15s, border-color 0.15s; }
+  .chip:hover {
+    background: rgba(129, 140, 248, 0.16);
+    border-color: rgba(129, 140, 248, 0.4);
+  }
+
   /* TIMELINE */
   .timeline { display: flex; flex-direction: column; gap: 0; }
 
@@ -466,7 +510,14 @@ const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
     border: 1px solid var(--bg);
   }
 
-  .timeline-item:first-child::before { background: var(--accent); }
+  .timeline-item:first-child::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+  }
+
+  .timeline-item { transition: border-color 0.2s; }
+  .timeline-item:hover { border-left-color: var(--accent); }
+  .timeline-item:hover::before { background: var(--accent); }
 
   .timeline-meta {
     display: flex;
