@@ -1,8 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Federico Casciero',
+  jobTitle: 'Fullstack Developer',
+  description: 'Fullstack developer Java/Angular: evoluzione di codice legacy e sistemi completi dall\'idea al deploy.',
+  url: Astro.site?.href,
+  sameAs: ['https://github.com/gufettonerd-arch'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Torino', addressCountry: 'IT' },
+  knowsLanguage: ['it', 'en', 'es'],
+  knowsAbout: [
+    'Java', 'Spring Boot', 'Hibernate', 'Angular', 'TypeScript', 'Python',
+    'PostgreSQL', 'Oracle', 'Docker', 'GitHub Actions', 'Refactoring di codice legacy',
+  ],
+};
+const personJsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
 ---
 
 <Layout title="Federico Casciero — Fullstack Developer" description="Fullstack developer Java/Angular: evoluzione di codice legacy e sistemi completi dall'idea al deploy. Basato a Torino.">
+  <script slot="head" type="application/ld+json" is:inline set:html={personJsonLd} />
+
   <section class="hero">
     <h1 class="hero-name">Federico Casciero</h1>
     <p class="hero-tagline">
